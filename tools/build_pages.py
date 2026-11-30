@@ -953,6 +953,11 @@ def quote_page() -> str:
             <li>{ICON['check']}<span>The path out: stairs, doors, the driveway</span></li>
           </ul>
         </div>
+        <div class="pg-panel-card">
+          <h3>Find us on Google</h3>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30000!2d-77.3758412!3d38.9031665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa40bf961c9edc8b9%3A0x64621bdf6e181122!2sH%26M%20Junk%20Removal%20%26%20Landscaping!5e0!3m2!1sen!2sus!4v1795997774436!5m2!1sen!2sus" title="H&amp;M Junk Removal &amp; Landscaping on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display:block;width:100%;height:240px;border:0;border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)"></iframe>
+          <p style="margin-top:12px"><a href="https://maps.google.com/?cid=7233374597949165858" target="_blank" rel="noopener">See our Google reviews</a></p>
+        </div>
       </aside>
     </div>
   </section>
