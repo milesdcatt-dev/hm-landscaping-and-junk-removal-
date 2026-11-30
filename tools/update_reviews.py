@@ -33,6 +33,13 @@ PAGES = {
  "deck-removal/index.html": ["carlos","veljko","donna"],
  "construction-debris-removal/index.html": ["carlos","veljko","donna"],
  "snow-removal/index.html": ["michael","skerdi","donna"],
+ "junk-removal-herndon-va/index.html": ["veljko","laura","carlos"],
+ "junk-removal-reston-va/index.html": ["veljko","laura","carlos"],
+ "junk-removal-fairfax-va/index.html": ["veljko","laura","carlos"],
+ "junk-removal-chantilly-va/index.html": ["veljko","laura","carlos"],
+ "junk-removal-centreville-va/index.html": ["veljko","laura","carlos"],
+ "junk-removal-sterling-va/index.html": ["veljko","laura","carlos"],
+ "junk-removal-ashburn-va/index.html": ["veljko","laura","carlos"],
 }
 G_ICON = None
 def card(name, text):

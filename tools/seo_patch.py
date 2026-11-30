@@ -18,6 +18,8 @@ SITE = "https://hmjunkland.org"
 PAGES = ["junk-removal", "cleanouts", "furniture-removal", "yard-cleanup", "mulching",
          "power-washing", "student-run-junk-removal", "hot-tub-removal", "shed-removal",
          "deck-removal", "construction-debris-removal", "snow-removal"]
+TOWN_SLUGS = sorted(p.parent.name for p in ROOT.glob("junk-removal-*-va/index.html"))
+PAGES += TOWN_SLUGS
 MARK_START = "  <!-- faq-schema -->"
 MARK_END = "  <!-- /faq-schema -->"
 ITEM = re.compile(r'<details class="pg-faq-item"[^>]*>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>', re.S)
@@ -94,6 +96,10 @@ def write_llms() -> None:
                      ("service-areas/index.html", "/service-areas/"), ("quote/index.html", "/quote/")]:
         t, d = page_info(rel)
         lines.append(f"- [{t}]({SITE}{url}): {d}")
+    lines += ["", "## Towns we serve", ""]
+    for slug in TOWN_SLUGS:
+        t, d = page_info(f"{slug}/index.html")
+        lines.append(f"- [{t}]({SITE}/{slug}/): {d}")
     lines += ["", "## Local guides", ""]
     for g in guides:
         t, d = page_info(f"guides/{g}/index.html")
