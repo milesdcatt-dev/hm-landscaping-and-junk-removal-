@@ -6,7 +6,7 @@ FX = "https://www.fairfaxcounty.gov/publicworks/recycling-trash"
 GUIDES = [
     {
         "slug": "fairfax-county-bulk-pickup",
-        "title": "Fairfax County Bulk Pickup: Who Gets It and What They Take",
+        "title": "Fairfax County Bulk Trash and Special Pickup: Who Qualifies, What They Take",
         "h1": "Fairfax County bulk pickup: who gets it and what they take",
         "desc": "Only about 1 in 10 Fairfax County homes get county special pickup. Here is who qualifies, what it takes, the size limits, and what to do if you have a private hauler.",
         "card": "Who qualifies for county special pickup, what it takes, and the size limits.",
@@ -90,7 +90,7 @@ GUIDES = [
     },
     {
         "slug": "herndon-bulk-trash-and-leaf-collection",
-        "title": "Town of Herndon Bulk Trash and Leaf Collection: How It Works",
+        "title": "Town of Herndon Leaf Collection 2026 and Bulk Trash Special Pickup",
         "h1": "Town of Herndon bulk trash and leaf collection, explained",
         "desc": "How Herndon's paid Special Collections work, what the Town takes, yard waste rules, and the 2026 vacuum leaf collection weeks north and south of the W&OD Trail.",
         "card": "Herndon's paid special collections, yard waste rules and the 2026 leaf vacuum weeks.",

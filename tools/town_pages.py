@@ -236,7 +236,7 @@ def build(t: dict, tpl: str) -> str:
     name = f"Junk Removal &amp; Yard Cleanup in {town}, VA"
     name_raw = raw(name)
     url = f"https://hmjunkland.org/{t['slug']}/"
-    title = f"Junk Removal in {town}, VA | H&amp;M Junk Removal &amp; Landscaping"
+    title = f"Junk Removal and Yard Cleanup in {town}, VA | H&amp;M Junk Removal"
     desc = f"Junk removal, cleanouts, leaf cleanup and power washing in {town}, VA ({county}). Local student-run crew based in Herndon. Text a photo for a free quote."
     old_title = re.search(r"<title>(.*?)</title>", s).group(1)
     old_desc = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)

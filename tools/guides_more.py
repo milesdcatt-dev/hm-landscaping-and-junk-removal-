@@ -86,7 +86,7 @@ MORE = [
     },
     {
         "slug": "old-appliance-disposal-fairfax-county",
-        "title": "How to Get Rid of an Old Refrigerator, Washer or Dryer in Fairfax County",
+        "title": "Appliance Removal in Fairfax County: Old Fridges, Washers and Dryers",
         "h1": "How to get rid of an old refrigerator, washer or dryer",
         "desc": "Where old appliances go in Fairfax County and Herndon: who takes working ones, what the county picks up, drop-off rules for refrigerators and freezers, and Loudoun's options.",
         "card": "Working or dead, with or without freon: where each appliance can go.",
