@@ -579,3 +579,51 @@
   }, { threshold: 0.35 });
   vids.forEach(function (v) { io.observe(v); });
 })();
+
+/* == value popup (Dec 12) == */
+(function () {
+  var p = location.pathname;
+  if (/^\/(quote|thanks|privacy|terms)\/?/.test(p)) return;
+  try { if (Date.now() - (+localStorage.getItem('hm_vpop') || 0) < 3 * 864e5) return; } catch (e) {}
+  var shown = false, start = Date.now();
+  var el = document.createElement('div');
+  el.className = 'vpop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Get a free quote');
+  el.innerHTML =
+    '<button class="vpop-x" aria-label="Close">&times;</button>' +
+    '<div class="vpop-stars">\u2605\u2605\u2605\u2605\u2605<span>5.0 on Google</span></div>' +
+    '<h3>Want a price on yours?</h3>' +
+    '<p>Text us a pic of the junk or the yard. Miles texts back a real price, usually same day.</p>' +
+    '<div class="vpop-btns">' +
+    '<a class="vpop-text" href="sms:+12029997885?&body=Hi%20H%26M%2C%20I%27d%20like%20a%20free%20quote.%20Here%27s%20a%20pic%3A">Text a pic</a>' +
+    '<a class="vpop-call" href="tel:2029997885">Call</a></div>';
+  function close() {
+    el.classList.remove('is-open');
+    try { localStorage.setItem('hm_vpop', Date.now()); } catch (e) {}
+  }
+  function open() {
+    if (shown) return; shown = true;
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-open'); }); });
+    if (typeof window.gtag === 'function') window.gtag('event', 'value_popup_shown');
+  }
+  el.querySelector('.vpop-x').addEventListener('click', close);
+  el.addEventListener('click', function (e) { if (e.target.closest('.vpop-btns a')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && shown) close(); });
+  // Already reached out? Never nag.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"]');
+    if (a && !el.contains(a)) { shown = true; try { localStorage.setItem('hm_vpop', Date.now()); } catch (x) {} }
+  });
+  function check() {
+    if (shown) return;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    var pct = h > 0 ? scrollY / h : 0;
+    var rv = document.querySelector('.rv-grid');
+    var pastReviews = rv && rv.getBoundingClientRect().top < innerHeight * 0.35;
+    var secs = (Date.now() - start) / 1000;
+    // Only after they got some value: read the reviews, or 55% down, or 45s + 30% down.
+    if (secs > 8 && (pastReviews || pct > 0.55 || (secs > 45 && pct > 0.3))) open();
+  }
+  addEventListener('scroll', check, { passive: true });
+  setInterval(check, 5000);
+})();

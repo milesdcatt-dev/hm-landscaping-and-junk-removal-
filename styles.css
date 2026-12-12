@@ -4799,3 +4799,29 @@ form.pg-form label.pg-consent { display: flex; flex-wrap: nowrap; align-items: f
 }
 .social-btn svg { display: block; }
 @media (prefers-reduced-motion: reduce) { .site-footer .footer-list a.social-btn { transition: none; } }
+
+/* == value popup (Dec 12) == */
+.vpop{position:fixed;right:20px;bottom:20px;z-index:90;width:min(360px,calc(100vw - 24px));
+  background:linear-gradient(160deg,#1F4D33 0%,#0d2818 100%);color:#fff;border-radius:22px;
+  padding:20px 20px 18px;box-shadow:0 18px 50px rgba(13,40,24,.45),0 0 0 1px rgba(255,255,255,.08),0 0 40px rgba(244,122,32,.25);
+  transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;
+  transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .35s ease}
+.vpop.is-open{transform:none;opacity:1;pointer-events:auto}
+.vpop-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:32px;cursor:pointer}
+.vpop-x:hover{background:rgba(255,255,255,.2)}
+.vpop-stars{color:#FFC24B;font-size:13px;letter-spacing:1px;margin-bottom:6px}
+.vpop-stars span{color:#cfe1d3;letter-spacing:0;margin-left:6px}
+.vpop h3{margin:0 34px 6px 0;font-size:20px;line-height:1.2;color:#fff}
+.vpop p{margin:0 0 14px;font-size:14.5px;line-height:1.45;color:#cfe1d3}
+.vpop-btns{display:flex;gap:10px}
+.vpop-btns a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 10px;
+  border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.vpop-text{background:var(--orange,#F47A20);color:#fff;box-shadow:0 6px 22px rgba(244,122,32,.55)}
+.vpop-call{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.vpop-btns a:hover{transform:translateY(-2px)}
+.vpop-text:hover{box-shadow:0 8px 30px rgba(244,122,32,.75)}
+@media (max-width:860px){.vpop{left:12px;right:12px;bottom:84px;width:auto}}
+@media (prefers-reduced-motion:reduce){.vpop{transition:opacity .2s}}
+.footer-owner-ig{display:inline-block;margin-left:10px;font-size:13px;opacity:.85;color:inherit}
+.footer-owner-ig:hover{color:var(--orange,#F47A20);opacity:1}
